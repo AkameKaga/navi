@@ -136,6 +136,10 @@ bridge/               dependency-free MCP bridge
 
 Default port is `47821`; the bridge retries while it is occupied. To change it, set the port in the panel settings and start the bridge with `NAVI_BRIDGE_PORT`.
 
+## Contributing
+
+Read [CONTRIBUTING.md](./CONTRIBUTING.md) first — layering rules, test expectations, and the directions this project will not take.
+
 ## License
 
 [MIT](./LICENSE).

@@ -141,6 +141,10 @@ bridge/               零依赖 MCP 桥
 
 端口默认 `47821`，被占用时桥会重试；要换端口改扩展设置里的「桥端口」，同时用 `NAVI_BRIDGE_PORT` 启动桥。
 
+## 参与
+
+提 issue / PR 前看一眼 [CONTRIBUTING.md](./CONTRIBUTING.md)：分层约定、测试要求、不接受的方向都写在那儿。
+
 ## 许可
 
 [MIT](./LICENSE)。用不用、怎么用，你说了算。

@@ -1,0 +1,43 @@
+name: 功能建议
+description: 想要一个新工具，或现有行为该改
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 你遇到的具体问题
+      description: 描述场景，不要只写"希望更智能"
+      placeholder: 例如：课程网站的视频在 iframe 里，browser_media 找不到它
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 你希望怎么做
+      placeholder: 例如：browser_media 增加 frame 参数，或 browser_read 支持递归进 iframe
+    validations:
+      required: true
+
+  - type: dropdown
+    id: layer
+    attributes:
+      label: 大概该改哪一层
+      options:
+        - 不确定
+        - bridge/（工具定义、协议、校验）
+        - extension/background/（chrome.* 调用、风险闸门）
+        - extension/content/（快照、ref、DOM 操作）
+        - extension/panel/（长轮询、UI）
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: fits
+    attributes:
+      label: 确认方向
+      options:
+        - label: 这个建议不需要绕过登录墙 / 验证码 / 付费墙
+          required: true
+        - label: 这个建议不需要引入依赖或构建链（否则请说明为什么值得）
+          required: false

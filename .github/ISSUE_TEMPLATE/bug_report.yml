@@ -1,0 +1,74 @@
+name: Bug 报告
+description: 工具报错、点错元素、连不上、卡住
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        贴日志前先删掉 cookie、token、密码、真实姓名与内网地址。页面 URL 换成 `https://example.com/…`。
+
+  - type: dropdown
+    id: browser
+    attributes:
+      label: 浏览器
+      options:
+        - Chrome
+        - Edge
+        - 其它 Chromium 内核
+    validations:
+      required: true
+
+  - type: input
+    id: browser-version
+    attributes:
+      label: 浏览器版本
+      placeholder: 例如 131.0.6778.86
+    validations:
+      required: true
+
+  - type: input
+    id: node-version
+    attributes:
+      label: Node 版本
+      placeholder: node -v 的输出
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 说了什么、工具调用序列、在哪一步出错
+      placeholder: |
+        1. 打开 https://example.com/
+        2. 模型调用 browser_observe
+        3. 调用 browser_click ref=e12
+        4. 报错 "…"
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望行为
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志
+      description: 侧边栏日志，或桥的 stderr（`[navi-bridge]` 开头那些行）
+      render: shell
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 自查
+      options:
+        - label: 侧边栏当时是打开且显示已连接的
+          required: true
+        - label: 已从日志中删除敏感信息
+          required: true
