@@ -1,0 +1,28 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.pnpm-store/
+
+# 本地配置（含本机绝对路径，别提交）
+bridge/cordis.local.yml
+bridge/*.local.yml
+.env
+.env.*
+!.env.example
+
+# 编辑器 / 系统
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 临时产物
+*.log
+tmp/
+dist/
+*.zip
+*.crx
+*.pem

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Navi browser bridge",
+    "description": "Turns the local Chrome / Edge browser into DSH tools: read real pages, click, type, scroll, and page through. Requires the Navi extension side panel to be open.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,24 @@
+# DeepSeek Harness（DSH）bundle patch
+#
+# 把 Navi 桥挂成 DSH 的 MCP 服务端（serverName: navi）。
+#
+# 装之前替换两处占位符：
+#   [NODE_PATH]   —— 本机 node 可执行文件的绝对路径（Windows 例如 C:\Program Files\nodejs\node.exe）
+#   [BRIDGE_DIR]  —— 本仓库 bridge/ 目录的绝对路径
+#
+# 不想用 bundle 也行：任何 MCP 客户端直接把 command 指向 node、args 指向 server/main.mjs 即可。
+
+- insert:
+    - id: navi-browser-bridge
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: navi
+        transport: stdio
+        command: '[NODE_PATH]'
+        args:
+          - '[BRIDGE_DIR]/server/main.mjs'
+        toolCallTimeoutMs: 60000
+        startupTimeoutMs: 20000
+        failOnStartupError: true
+        env:
+          NAVI_BRIDGE_PORT: '47821'

@@ -1,0 +1,47 @@
+{
+  "name": "navi-browser-bridge",
+  "version": "2.0.0",
+  "description": "把本机 Chrome / Edge 浏览器通过 Navi 扩展接成 MCP 工具：读取页面、点击、输入、滚动、翻页。零依赖。",
+  "type": "module",
+  "license": "MIT",
+  "author": "AkameKaga",
+  "homepage": "https://github.com/AkameKaga/navi#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AkameKaga/navi.git"
+  },
+  "bugs": {
+    "url": "https://github.com/AkameKaga/navi/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "browser-automation",
+    "chrome-extension",
+    "ai-agent",
+    "deepseek-harness"
+  ],
+  "exports": {
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "icon.svg",
+    "locale/*.json",
+    "docs",
+    "server"
+  ],
+  "scripts": {
+    "start": "node server/main.mjs",
+    "test": "node test/run.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

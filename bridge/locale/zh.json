@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Navi 浏览器桥",
+    "description": "把本机 Chrome / Edge 接成 DSH 的工具：读取真实页面、点击、填写、滚动、翻页。需要同时打开 Navi 扩展的侧边栏。",
+    "detail": "docs/DETAIL.md"
+  }
+}
