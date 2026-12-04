@@ -33,12 +33,13 @@ node scripts/package.mjs
 
 | 材料 | 状态 | 怎么补 |
 | --- | --- | --- |
-| 隐私政策 URL | 本文提交后由 GitHub Pages 提供：`https://akamekaga.github.io/navi/privacy.html` | 需在仓库 Settings → Pages 选择 `docs/` 目录（或命令行开启，见下） |
+| 隐私政策 URL | **已上线**：<https://akamekaga.github.io/navi/privacy.html>（GitHub Pages，源为 `docs/`） | 已验证返回 200；改政策后重新提交即自动更新 |
 | 5 张截图 1280×800 | **待拍** | 按 `store/listing.zh-CN.md` 与 `store/listing.en.md` 里的分镜表拍，拍法见 §6 |
 | 商店文案 | 已备好 | 直接复制 `store/listing.zh-CN.md` / `store/listing.en.md` |
 | 账号 | 待注册 | Chrome 需处理 $5 + 2FA；Edge 注册即用 |
+| 清单合法性 | **已验证** | `chrome --pack-extension` 打包成功、无清单报错，说明 `__MSG__` + `_locales` 写法 Chrome 接受 |
 
-开启 Pages（有仓库写权限时一条命令）：
+开启 Pages（有仓库写权限时一条命令，本仓库已执行）：
 
 ```bash
 gh api -X POST repos/AkameKaga/navi/pages \
