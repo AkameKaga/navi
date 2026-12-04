@@ -18,7 +18,7 @@
 
 ## 用法
 
-1. 在 Chrome / Edge 里加载本仓库的 `extension/`（见根目录 README）。
+1. 在 Chrome / Edge 里加载本仓库的 `extension/`（见根目录 README 与 [`docs/USAGE.md`](../../docs/USAGE.md)）。
 2. 打开 Navi 侧边栏，确认顶部显示「已连上 DSH」，并保持它开着。
 3. 在对话里直接说：「打开这个页面，帮我把搜索框填上关键词然后点搜索」。
 

@@ -3,7 +3,7 @@
 > Give **your own Chrome / Edge** to an LLM: read the real DOM, click, fill forms, scroll, page through, control video.
 > The model decides, Navi executes — and you can watch every step from the side panel.
 
-[中文](./README.md) · [Architecture](./docs/ARCHITECTURE.md) · [Bridge protocol](./docs/PROTOCOL.md)
+[中文](./README.md) · [User guide](./docs/USAGE.en.md) · [Architecture](./docs/ARCHITECTURE.md) · [Bridge protocol](./docs/PROTOCOL.md)
 
 ---
 
@@ -76,6 +76,8 @@ Click the Navi toolbar icon (or `Ctrl+Shift+Y`). When the panel header reads **�
 ### 4. Just ask
 
 > "Open this page, fill the search box with X, then hit search."
+
+The full install → connect → use → troubleshoot walkthrough lives in the [User guide](./docs/USAGE.en.md): every setting, the tool cheat sheet, recipes, and a troubleshooting table.
 
 ---
 

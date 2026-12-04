@@ -3,7 +3,7 @@
 > 把**你自己的 Chrome / Edge** 交给大模型操作：读真实 DOM、点按钮、填表单、滚动翻页、控制视频。
 > 决策在模型那边，Navi 只负责执行——你能全程看见它在做什么，也能随时按下暂停。
 
-[English](./README.en.md) · [架构](./docs/ARCHITECTURE.md) · [桥接协议](./docs/PROTOCOL.md)
+[English](./README.en.md) · [使用说明](./docs/USAGE.md) · [架构](./docs/ARCHITECTURE.md) · [桥接协议](./docs/PROTOCOL.md)
 
 ---
 
@@ -76,6 +76,8 @@ node bridge/server/main.mjs
 ### 4. 说话就行
 
 > 「打开这个页面，把搜索框填上关键词然后点搜索」
+
+装、连、用、排错的完整步骤见 [使用说明](./docs/USAGE.md)：设置项含义、工具速查、任务配方、故障排查表都在那儿。
 
 ---
 
