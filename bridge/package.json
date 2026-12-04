@@ -27,6 +27,7 @@
   },
   "files": [
     "cordis.patch.yml",
+    "cordis.patch.example.yml",
     "icon.svg",
     "locale/*.json",
     "docs",

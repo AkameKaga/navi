@@ -39,15 +39,15 @@ Navi 不开新浏览器，而是接管你**已经登录好的那个窗口**：
 
 ### 4A. DSH（bundle 方式）
 
-编辑 `bridge/cordis.patch.yml`，把两处占位符换成真实路径：
+一条命令生成本机补丁，然后在 DSH 里装目录：
 
-```yaml
-command: '[NODE_PATH]'          # 例如 C:\Program Files\nodejs\node.exe
-args:
-  - '[BRIDGE_DIR]/server/main.mjs'   # 例如 D:\tools\navi\bridge\server\main.mjs
+```bash
+node scripts/connect-dsh.mjs
 ```
 
-然后按 DSH 的 bundle 安装流程装入。DSH 里看到的工具名形如 `mcp__navi__browser_click`。
+它会探测 node 与仓库路径，写出 `bridge/cordis.patch.yml`。接着 **设置 → 插件 → 添加插件 → 选 `<仓库>/bridge` → 重启 DSH**。DSH 里看到的工具名形如 `mcp__navi__browser_click`。
+
+完整步骤、字段含义、验证顺序与踩坑清单见 [DSH.md](./DSH.md)。
 
 ### 4B. 通用 MCP 客户端
 

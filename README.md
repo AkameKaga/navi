@@ -3,7 +3,7 @@
 > 把**你自己的 Chrome / Edge** 交给大模型操作：读真实 DOM、点按钮、填表单、滚动翻页、控制视频。
 > 决策在模型那边，Navi 只负责执行——你能全程看见它在做什么，也能随时按下暂停。
 
-[English](./README.en.md) · [使用说明](./docs/USAGE.md) · [架构](./docs/ARCHITECTURE.md) · [桥接协议](./docs/PROTOCOL.md)
+[English](./README.en.md) · [使用说明](./docs/USAGE.md) · [DSH 接入](./docs/DSH.md) · [架构](./docs/ARCHITECTURE.md) · [桥接协议](./docs/PROTOCOL.md)
 
 ---
 
@@ -55,7 +55,13 @@ chrome://extensions  →  打开「开发者模式」  →  「加载已解压�
 node bridge/server/main.mjs
 ```
 
-**DSH 用户**：在 `bridge/` 下编辑 `cordis.patch.yml`，把 `[NODE_PATH]` 和 `[BRIDGE_DIR]` 换成你本机的真实路径，然后按 bundle 方式装入。或者手动写进 MCP 配置：
+**DSH 用户**：一条命令生成本机补丁，然后在 **设置 → 插件 → 添加插件** 里选 `bridge/`，重启 DSH：
+
+```bash
+node scripts/connect-dsh.mjs
+```
+
+细到每一步的接法（含验证顺序、踩坑清单）见 [DSH.md](./docs/DSH.md)。其它 MCP 客户端直接写 stdio 配置：
 
 ```json
 {

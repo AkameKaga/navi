@@ -41,15 +41,15 @@ The bridge is a standard stdio MCP server; the entry point is `bridge/server/mai
 
 ### 4A. DSH (bundle)
 
-Edit `bridge/cordis.patch.yml` and replace the two placeholders with real paths:
+One command generates the machine-local patch, then install the directory from DSH:
 
-```yaml
-command: '[NODE_PATH]'          # e.g. C:\Program Files\nodejs\node.exe
-args:
-  - '[BRIDGE_DIR]/server/main.mjs'   # e.g. D:\tools\navi\bridge\server\main.mjs
+```bash
+node scripts/connect-dsh.mjs
 ```
 
-Then install it through DSH's normal bundle flow. Tools show up as `mcp__navi__browser_click` and friends.
+It detects Node and the repo path and writes `bridge/cordis.patch.yml`. Then **Settings → Plugins → Add plugin → choose `<repo>/bridge` → restart DSH**. Tools appear as `mcp__navi__browser_click` and friends.
+
+Full steps, field reference, verification order and pitfalls: [DSH.en.md](./DSH.en.md).
 
 ### 4B. Any MCP client
 

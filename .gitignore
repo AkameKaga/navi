@@ -27,3 +27,4 @@ dist/
 *.crx
 *.pem
 release/
+bridge/cordis.patch.yml

@@ -3,7 +3,7 @@
 > Give **your own Chrome / Edge** to an LLM: read the real DOM, click, fill forms, scroll, page through, control video.
 > The model decides, Navi executes — and you can watch every step from the side panel.
 
-[中文](./README.md) · [User guide](./docs/USAGE.en.md) · [Architecture](./docs/ARCHITECTURE.md) · [Bridge protocol](./docs/PROTOCOL.md)
+[中文](./README.md) · [User guide](./docs/USAGE.en.md) · [DSH setup](./docs/DSH.en.md) · [Architecture](./docs/ARCHITECTURE.md) · [Bridge protocol](./docs/PROTOCOL.md)
 
 ---
 
@@ -55,7 +55,13 @@ Point any MCP client's stdio command at the bridge entry:
 node bridge/server/main.mjs
 ```
 
-**DSH users**: edit `bridge/cordis.patch.yml`, replace `[NODE_PATH]` and `[BRIDGE_DIR]` with real local paths, then install it as a bundle. Or configure it manually as a stdio server:
+**DSH users**: one command generates the machine-local patch, then **Settings → Plugins → Add plugin**, choose `bridge/`, restart DSH:
+
+```bash
+node scripts/connect-dsh.mjs
+```
+
+Step-by-step wiring, verification order and pitfalls: [docs/DSH.en.md](./docs/DSH.en.md). Any other MCP client just needs a stdio entry:
 
 ```json
 {
