@@ -1,0 +1,22 @@
+{
+  "extName": {
+    "message": "Navi · AI 浏览器智能体",
+    "description": "扩展名称，显示在工具栏与商店页"
+  },
+  "extShortName": {
+    "message": "Navi",
+    "description": "短名称，空间不足时使用"
+  },
+  "extDescription": {
+    "message": "把浏览器变成 AI 客户端的工具：读取真实页面、点击、填写、滚动、翻页。决策在模型端，扩展只负责执行，不上报任何数据。",
+    "description": "商店卡片上的简介"
+  },
+  "actionTitle": {
+    "message": "打开 Navi（Ctrl+Shift+Y）",
+    "description": "工具栏按钮的悬浮提示"
+  },
+  "cmdOpenPanel": {
+    "message": "打开 Navi 侧边栏",
+    "description": "快捷键命令的说明文字"
+  }
+}

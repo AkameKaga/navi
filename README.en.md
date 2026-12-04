@@ -123,6 +123,8 @@ node test/run.mjs     # 15 cases: MCP handshake, routing, CORS, long-poll, timeo
 
 Extension changes need only a reload from `chrome://extensions` — no build step.
 
+To produce a store package: `node scripts/package.mjs`. It runs static checks first (manifest fields, `_locales` completeness, referenced files, MV3-forbidden remote-code patterns) and then writes `release/navi-extension-<version>.zip`. Submission steps, listing copy, permission justifications and rejection risks: [docs/STORE.md](./docs/STORE.md).
+
 ```
 extension/            Chrome MV3 extension
   background/         service worker: executor + settings

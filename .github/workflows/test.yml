@@ -1,0 +1,45 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  bridge:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22, 24]
+    defaults:
+      run:
+        working-directory: bridge
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: 语法检查
+        run: |
+          node --check server/main.mjs
+          node --check server/mcp.mjs
+          node --check server/http-bridge.mjs
+          node --check server/tools.mjs
+      - name: 端到端测试
+        run: node test/run.mjs
+
+  extension:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 扩展脚本语法检查
+        run: |
+          for f in extension/background/*.js extension/content/*.js extension/panel/*.js; do
+            node --check "$f"
+          done
+      - name: manifest 必须是合法 JSON
+        run: node -e "JSON.parse(require('fs').readFileSync('extension/manifest.json','utf8'));console.log('manifest ok')"

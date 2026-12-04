@@ -1,0 +1,22 @@
+{
+  "extName": {
+    "message": "Navi · AI Browser Agent",
+    "description": "Extension name shown on the toolbar and store page"
+  },
+  "extShortName": {
+    "message": "Navi",
+    "description": "Short name used when space is limited"
+  },
+  "extDescription": {
+    "message": "Turns your browser into tools for an AI client: read real pages, click, type, scroll, page through. The model decides, the extension only executes, and nothing is uploaded.",
+    "description": "Summary shown on the store card"
+  },
+  "actionTitle": {
+    "message": "Open Navi (Ctrl+Shift+Y)",
+    "description": "Toolbar button tooltip"
+  },
+  "cmdOpenPanel": {
+    "message": "Open the Navi side panel",
+    "description": "Keyboard shortcut description"
+  }
+}

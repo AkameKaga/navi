@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navi · 隐私政策 / Privacy Policy</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    margin: 0 auto; max-width: 46rem; padding: 3rem 1.25rem 6rem;
+    font: 16px/1.75 -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: #1c1c1e; background: #fff;
+  }
+  @media (prefers-color-scheme: dark) { body { color: #e6e6e6; background: #141416; } a { color: #8ab4ff; } }
+  h1 { font-size: 1.6rem; margin: 0 0 .25rem; letter-spacing: -.01em; }
+  h2 { font-size: 1.15rem; margin: 2.4rem 0 .6rem; padding-top: 1.2rem; border-top: 1px solid rgba(128,128,128,.25); }
+  h3 { font-size: 1rem; margin: 1.6rem 0 .4rem; }
+  p, li { margin: .5rem 0; }
+  .meta { opacity: .62; font-size: .875rem; margin-bottom: 2rem; }
+  .lede { font-size: 1.05rem; padding: .9rem 1.1rem; border-left: 3px solid #5B7CFF; background: rgba(91,124,255,.07); border-radius: 0 6px 6px 0; }
+  a { color: #2f5bd8; }
+  table { border-collapse: collapse; width: 100%; margin: .8rem 0; font-size: .9375rem; }
+  th, td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid rgba(128,128,128,.22); vertical-align: top; }
+  th { font-weight: 600; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; padding: .1em .35em; background: rgba(128,128,128,.15); border-radius: 4px; }
+  .en { margin-top: 4rem; }
+  nav.lang { font-size: .875rem; margin-bottom: 1.5rem; }
+</style>
+</head>
+<body>
+
+<nav class="lang"><a href="#zh">中文</a> · <a href="#en">English</a></nav>
+
+<section id="zh">
+  <h1>Navi · 隐私政策</h1>
+  <p class="meta">Chrome / Edge 扩展「Navi · AI 浏览器智能体」· 最后更新 2026-12-04 · 适用版本 2.0.0 及以后</p>
+
+  <p class="lede">扩展不联网、不上报、不收集。它唯一会说话的对象，是你本机上你自己启动的那个桥进程（<code>127.0.0.1</code>）。</p>
+
+  <h2>它读取什么</h2>
+  <p>只在你打开 Navi 侧边栏并让它接收指令时，读取<strong>当前标签页</strong>的：</p>
+  <ul>
+    <li>页面结构：可见的可交互元素（按钮、输入框、链接、表格等）的角色、名称、属性</li>
+    <li>页面正文：仅在你或你的 AI 客户端要求读取时</li>
+    <li>标签页元信息：标题、URL、图标（显示在侧边栏顶部，并随连接告知本地桥）</li>
+  </ul>
+  <p>不会读取：Cookie、登录凭证、密码管理器内容、剪贴板、下载记录、浏览历史（只看当前标签页）、其它标签页的内容、扩展列表。</p>
+
+  <h2>数据去了哪里</h2>
+  <table>
+    <tr><th>环节</th><th>目的地</th><th>说明</th></tr>
+    <tr><td>扩展 → 桥</td><td><code>http://127.0.0.1:&lt;端口&gt;</code>（默认 47821）</td><td>只走本机回环，出不了你的电脑</td></tr>
+    <tr><td>桥 → AI 客户端</td><td>本机 stdio 管道</td><td>由你启动的客户端（如 DeepSeek Harness）接收</td></tr>
+    <tr><td>AI 客户端 → 模型服务商</td><td>取决于你用的客户端</td><td>这一跳由你的客户端决定，不归本扩展管</td></tr>
+  </table>
+  <p>扩展自身没有任何向外部服务器发请求的代码，没有分析 SDK、没有广告、没有遥测，也不接受远程下发的代码。</p>
+
+  <h2>存储了什么</h2>
+  <p>只存设置，存在 <code>chrome.storage.local</code>：桥端口（默认 47821）、单次快照元素上限（默认 120）、是否随面板打开自动连接。</p>
+  <p>不存页面内容、不存操作历史。侧边栏的「活动记录」只存在于内存，关闭面板即消失，点「清空」立刻清掉。</p>
+
+  <h2>权限与用途</h2>
+  <table>
+    <tr><th>权限</th><th>为什么需要</th></tr>
+    <tr><td><code>tabs</code></td><td>知道当前是哪个标签页、标题与 URL；切换标签页时更新侧边栏</td></tr>
+    <tr><td><code>scripting</code></td><td>把内容脚本注入当前页面，才能读快照、执行点击输入</td></tr>
+    <tr><td><code>storage</code></td><td>保存上面那三项设置</td></tr>
+    <tr><td><code>sidePanel</code></td><td>显示侧边栏界面</td></tr>
+    <tr><td>主机权限 <code>&lt;all_urls&gt;</code></td><td>你可以在任意网站上要求它干活，所以需要覆盖任意站点。它只在你操作时读取当前页，不后台扫描、不批量采集</td></tr>
+  </table>
+
+  <h2>你的控制权</h2>
+  <ul>
+    <li>关掉侧边栏或按「暂停接收指令」：桥立刻认为扩展离线，后续指令全部失败。</li>
+    <li>不改任何设置就能收窄范围：<code>chrome://extensions</code> → Navi → 详情 → 把「网站访问权限」改成「点击时」或指定站点。</li>
+    <li>删除数据：移除扩展即清空 <code>chrome.storage.local</code>；内存中的日志随面板关闭消失。</li>
+  </ul>
+
+  <h2>第三方</h2>
+  <p>扩展不包含第三方分析、广告或追踪代码，不向任何第三方出售、出租或共享数据。你的 AI 客户端与模型服务商之间的数据处理，适用它们各自的隐私政策。</p>
+
+  <h2>儿童</h2>
+  <p>面向开发者与办公用户，不面向 13 岁以下儿童，也不会有意收集其信息。</p>
+
+  <h2>变更与联系</h2>
+  <p>政策更新会提交到 <a href="https://github.com/AkameKaga/navi">github.com/AkameKaga/navi</a> 并修改上方日期。问题与数据相关请求：<a href="https://github.com/AkameKaga/navi/issues">Issues</a>。</p>
+</section>
+
+<section id="en" class="en" lang="en">
+  <h1>Navi · Privacy Policy</h1>
+  <p class="meta">Chrome / Edge extension "Navi · AI Browser Agent" · Last updated 2026-12-04 · Applies to 2.0.0 and later</p>
+
+  <p class="lede">The extension has no outbound network access, collects nothing, reports nothing. Its only conversation partner is the bridge process you start yourself, on <code>127.0.0.1</code>.</p>
+
+  <h2>What it reads</h2>
+  <p>Only while you have the Navi side panel open and receiving commands, and only for the <strong>active tab</strong>:</p>
+  <ul>
+    <li>Page structure: role, accessible name and key attributes of visible interactive elements (buttons, inputs, links, tables)</li>
+    <li>Page text: only when you or your AI client asks for it</li>
+    <li>Tab metadata: title, URL, favicon (shown in the panel and reported to the local bridge on connect)</li>
+  </ul>
+  <p>It does not read: cookies, credentials, password manager contents, clipboard, downloads, browsing history (current tab only), other tabs' contents, or your extension list.</p>
+
+  <h2>Where the data goes</h2>
+  <table>
+    <tr><th>Hop</th><th>Destination</th><th>Notes</th></tr>
+    <tr><td>Extension → bridge</td><td><code>http://127.0.0.1:&lt;port&gt;</code> (default 47821)</td><td>Loopback only; never leaves your machine</td></tr>
+    <tr><td>Bridge → AI client</td><td>Local stdio pipe</td><td>Received by the client you launched (e.g. DeepSeek Harness)</td></tr>
+    <tr><td>AI client → model provider</td><td>Determined by your client</td><td>This hop is your client's decision, not this extension's</td></tr>
+  </table>
+  <p>The extension contains no code that contacts an external server, no analytics SDK, no ads, no telemetry, and it never executes remotely delivered code.</p>
+
+  <h2>What is stored</h2>
+  <p>Settings only, in <code>chrome.storage.local</code>: bridge port (default 47821), snapshot element limit (default 120), and whether to auto-connect when the panel opens.</p>
+  <p>No page content and no action history. The activity log lives in memory: it disappears when the panel closes, and clearing it is immediate.</p>
+
+  <h2>Permissions and why</h2>
+  <table>
+    <tr><th>Permission</th><th>Reason</th></tr>
+    <tr><td><code>tabs</code></td><td>Know which tab is active, its title and URL; keep the panel in sync when you switch</td></tr>
+    <tr><td><code>scripting</code></td><td>Inject the content script into the active page to build snapshots and perform clicks/typing</td></tr>
+    <tr><td><code>storage</code></td><td>Persist the three settings above</td></tr>
+    <tr><td><code>sidePanel</code></td><td>Render the side panel UI</td></tr>
+    <tr><td>Host <code>&lt;all_urls&gt;</code></td><td>You can point it at any site, so it must cover any site. It reads only the current page, only while you drive it — no background scanning, no bulk collection</td></tr>
+  </table>
+
+  <h2>Your controls</h2>
+  <ul>
+    <li>Close the panel or press pause: the bridge immediately treats the extension as offline and every later command fails.</li>
+    <li>Narrow the scope without changing any setting: <code>chrome://extensions</code> → Navi → Details → set "Site access" to "On click" or specific sites.</li>
+    <li>Delete data: removing the extension wipes <code>chrome.storage.local</code>; in-memory logs vanish when the panel closes.</li>
+  </ul>
+
+  <h2>Third parties</h2>
+  <p>No third-party analytics, advertising or tracking code is bundled, and no data is sold, rented or shared. Data handling between your AI client and its model provider is governed by their policies.</p>
+
+  <h2>Children</h2>
+  <p>Intended for developers and office users, not for children under 13. No data is knowingly collected from them.</p>
+
+  <h2>Changes and contact</h2>
+  <p>Policy updates are committed to <a href="https://github.com/AkameKaga/navi">github.com/AkameKaga/navi</a> with a new date above. Questions and data requests: <a href="https://github.com/AkameKaga/navi/issues">Issues</a>.</p>
+</section>
+
+</body>
+</html>

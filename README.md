@@ -125,6 +125,8 @@ node test/run.mjs     # 15 个用例：MCP 握手、工具路由、CORS、长轮
 
 扩展改完在 `chrome://extensions` 点刷新即可，无需构建。
 
+要打商店包：`node scripts/package.mjs` —— 先做静态校验（清单字段、`_locales` 完整性、被引用文件、MV3 禁止的远程代码迹象），通过后输出 `release/navi-extension-<版本>.zip`。上架流程、文案、权限理由与拒审风险见 [docs/STORE.md](./docs/STORE.md)。
+
 目录：
 
 ```
