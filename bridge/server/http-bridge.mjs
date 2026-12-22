@@ -11,7 +11,7 @@
 
 import http from 'node:http';
 
-const VERSION = '2.0.0';
+const VERSION = '2.1.0';
 const DEFAULT_PORT = 47821;
 const CALL_TTL_MS = 60000;
 const CONNECTED_WINDOW_MS = 5000;
@@ -75,6 +75,7 @@ function readBody(req, limit = 8 * 1024 * 1024) {
 export async function createBridge(opts = {}) {
   const host = opts.host || '127.0.0.1';
   const port = opts.port == null ? DEFAULT_PORT : opts.port;
+  const hostName = opts.hostName ? String(opts.hostName).trim() : '';
   const log = opts.log || (() => {});
   const callTimeoutMs = opts.callTimeoutMs || 45000;
   const listenRetryMs = opts.listenRetryMs == null ? 20000 : opts.listenRetryMs;
@@ -137,7 +138,7 @@ export async function createBridge(opts = {}) {
   function call({ cmd, args = {}, timeoutMs }) {
     if (!isConnected()) {
       return Promise.reject(
-        new Error('浏览器扩展未连接：请在 Edge/Chrome 里打开 Navi 侧边栏，并确认顶部显示"已连上 DSH"')
+        new Error('浏览器扩展未连接：请在 Edge/Chrome 里打开 Navi 侧边栏，切换到对应客户端并确认顶部显示"已连上"')
       );
     }
     pruneCalls();
@@ -171,6 +172,7 @@ export async function createBridge(opts = {}) {
         ok: true,
         name: 'navi-bridge',
         version: VERSION,
+        hostName: hostName || undefined,
         seq: state.nextSeq - 1,
         connected: isConnected(),
         openPolls: state.openPolls,

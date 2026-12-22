@@ -36,8 +36,9 @@ export async function start(opts = {}) {
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 if (isMain) {
   const port = Number(process.env.NAVI_BRIDGE_PORT || 0) || undefined;
-  const app = await start({ port });
-  stderrLog('MCP stdio 已就绪（等待 DSH 指令）');
+  const hostName = process.env.NAVI_BRIDGE_HOST_NAME || undefined;
+  const app = await start({ port, hostName });
+  stderrLog('MCP stdio 已就绪' + (hostName ? ' [' + hostName + ']' : '') + '（等待客户端指令）');
   await app.mcp.closed;
   stderrLog('stdin 关闭，退出');
   await app.close();

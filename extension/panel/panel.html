@@ -23,12 +23,25 @@
           <path d="M22.9 7.6l.62 1.58 1.58.62-1.58.62-.62 1.58-.62-1.58-1.58-.62 1.58-.62z" fill="#fff" opacity=".8"/>
         </svg>
         <span class="brand-name">Navi</span>
-        <span class="brand-tag">DSH 浏览器桥</span>
+        <span class="brand-tag" id="brand-tag">DSH 浏览器桥</span>
       </div>
       <button class="icon-btn" id="btn-settings" type="button" title="设置">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 8.93a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
       </button>
     </header>
+
+    <div class="host-select" id="host-select">
+      <button class="host-trigger" id="host-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="host-menu">
+        <span class="host-dot" id="host-trigger-dot"></span>
+        <span class="host-trigger-main">
+          <span class="host-trigger-label" id="host-trigger-label">DSH</span>
+          <span class="host-trigger-port" id="host-trigger-port">127.0.0.1:47821</span>
+        </span>
+        <span class="host-trigger-state" id="host-trigger-state">检测中</span>
+        <svg class="host-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="host-menu" id="host-menu" role="listbox" aria-label="选择客户端" hidden></div>
+    </div>
 
     <section class="status-card" id="status-card" data-state="off">
       <span class="status-dot" id="status-dot"></span>
@@ -76,11 +89,14 @@
         </button>
       </div>
       <div class="modal-body">
-        <label class="field">
-          <span class="field-label">桥端口</span>
-          <input id="in-port" type="number" min="1024" max="65535" step="1">
-          <span class="field-hint">要和 DSH 侧 navi 桥一致，默认 47821。</span>
-        </label>
+        <div class="field">
+          <div class="field-label-row">
+            <span class="field-label">客户端桥端口</span>
+            <button class="linkish" id="btn-add-profile" type="button">+ 添加客户端</button>
+          </div>
+          <div class="profile-list" id="profile-list"></div>
+          <span class="field-hint">不同客户端建议分配不同端口（例如 DSH 47821、反重力 47822、Codex 47823），避免端口冲突。</span>
+        </div>
         <label class="field">
           <span class="field-label">快照元素上限</span>
           <input id="in-max" type="number" min="20" max="400" step="10">
