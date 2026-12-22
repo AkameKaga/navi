@@ -11,7 +11,7 @@
 
 import http from 'node:http';
 
-const VERSION = '2.1.0';
+const VERSION = '2.1.1';
 const DEFAULT_PORT = 47821;
 const CALL_TTL_MS = 60000;
 const CONNECTED_WINDOW_MS = 5000;

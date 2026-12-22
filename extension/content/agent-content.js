@@ -128,6 +128,33 @@
     return false;
   }
 
+  /**
+   * 兜底识别：很多 H5 / Vue / React 页面用普通 div/li/span 绑定点击事件，
+   * 没有语义标签也没有 onclick 属性，但通常会设置 cursor: pointer。
+   * 因为 cursor 会继承，只在从非 pointer 变为 pointer 的最外层节点命中，避免噪音。
+   */
+  const POINTER_TAGS = new Set(['DIV', 'SPAN', 'LI', 'P', 'LABEL', 'ARTICLE', 'SECTION', 'IMG', 'FIGURE', 'TD', 'TH']);
+  function isPointerClickable(el) {
+    if (!POINTER_TAGS.has(el.tagName)) return false;
+    const cs = computed(el);
+    if (!cs || cs.cursor !== 'pointer') return false;
+    const parent = el.parentElement;
+    if (parent) {
+      if (parent.closest && parent.closest('a[href],button,[role="button"],[role="link"],[role="option"],[role="menuitem"]')) return false;
+      const pTag = parent.tagName;
+      const pcs = computed(parent);
+      const pLabel = collapse(textOf(parent));
+      // 仅当父级本身也会被识别为短文本 pointer 可点元素时才跳过子节点，
+      // 避免大容器设了 cursor:pointer 后导致内部选项全部被吞掉。
+      if (pcs && pcs.cursor === 'pointer' && POINTER_TAGS.has(pTag) && pLabel.length > 0 && pLabel.length <= 160) {
+        return false;
+      }
+    }
+    const label = collapse(textOf(el));
+    if (el.tagName === 'IMG') return !!(el.getAttribute('alt') || el.getAttribute('title'));
+    return label.length > 0 && label.length <= 160;
+  }
+
   function roleOf(el) {
     const explicit = (el.getAttribute('role') || '').toLowerCase().trim().split(/\s+/)[0];
     if (explicit) return explicit;
@@ -384,7 +411,7 @@
         } else {
           state.overflow++;
         }
-      } else if (isInteractive(el) && hasBox(el)) {
+      } else if ((isInteractive(el) || isPointerClickable(el)) && hasBox(el)) {
         if (state.elements.length < state.maxElements) {
           state.elements.push(attrHash(el, assignRef(el), inFrame || el.ownerDocument !== doc));
         } else {
@@ -868,6 +895,43 @@
       if (!q) throw new Error('find 需要 text 参数');
       const snap = snapshot({ mode: 'interactive', maxElements: 200 });
       const hits = snap.elements.filter((e) => (e.name || '').toLowerCase().includes(q));
+      const textHits = [];
+      if (!hits.length && doc.body) {
+        const candidates = [];
+        const walkNodes = (el) => {
+          if (!el || el.nodeType !== 1 || candidates.length >= 60) return;
+          if (SKIP_TAGS.has(el.tagName) || el.tagName === 'SVG') return;
+          if (hiddenSubtree(el)) return;
+          const raw = collapse(textOf(el));
+          if (!raw || !raw.toLowerCase().includes(q)) return;
+          let childMatched = false;
+          for (const child of el.children || []) {
+            if (!SKIP_TAGS.has(child.tagName) && !hiddenSubtree(child) && collapse(textOf(child)).toLowerCase().includes(q)) {
+              childMatched = true;
+              walkNodes(child);
+            }
+          }
+          if (!childMatched && hasBox(el)) {
+            let onTop = false;
+            try {
+              const r = el.getBoundingClientRect();
+              const cx = r.left + r.width / 2;
+              const cy = r.top + r.height / 2;
+              if (cx >= 0 && cy >= 0 && cx <= (win.innerWidth || 9999) && cy <= (win.innerHeight || 9999)) {
+                const top = doc.elementFromPoint(cx, cy);
+                onTop = !!(top && (el === top || el.contains(top) || top.contains(el)));
+              }
+            } catch (_) { /* noop */ }
+            candidates.push({ el, label: clipName(raw, 120), onTop });
+          }
+        };
+        walkNodes(doc.body);
+        candidates.sort((a, b) => Number(b.onTop) - Number(a.onTop));
+        for (const c of candidates.slice(0, 12)) {
+          const ref = assignRef(c.el);
+          textHits.push({ ref, label: c.label, onTop: c.onTop });
+        }
+      }
       const bodyText = pageText(20000).toLowerCase();
       const idx = bodyText.indexOf(q);
       let context = '';
@@ -878,8 +942,14 @@
       return {
         ok: true,
         content: [
-          hits.length ? '匹配的可交互元素:' : '没有匹配的可交互元素',
-          ...hits.slice(0, 15).map((h) => '  ' + formatElement(h)),
+          hits.length
+            ? '匹配的可交互元素:'
+            : textHits.length
+              ? '匹配的可点击文本节点（已分配 ref，可直接 browser_click）:'
+              : '没有匹配的可交互元素',
+          ...(hits.length
+            ? hits.slice(0, 15).map((h) => '  ' + formatElement(h))
+            : textHits.map((t) => '  [' + t.ref + '] text "' + t.label.replace(/"/g, "'") + '"' + (t.onTop ? ' (可见顶层)' : ' (可能被遮挡)'))),
           context ? '\n正文中的附近内容:\n  …' + collapse(context) + '…' : '\n正文中没有找到该文字'
         ].join('\n')
       };
