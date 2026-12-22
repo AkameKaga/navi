@@ -1,5 +1,7 @@
 # Navi · AI Browser Agent
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](./LICENSE)
+
 > Give **your own Chrome / Edge** to an LLM: read the real DOM, click, fill forms, scroll, page through, control video.
 > The model decides, Navi executes — and you can watch every step from the side panel.
 
@@ -152,4 +154,4 @@ Read [CONTRIBUTING.md](./CONTRIBUTING.md) first — layering rules, test expecta
 
 ## License
 
-[MIT](./LICENSE).
+[MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE) (`LicenseRef-MITNC-1.0`) — permissive MIT-style terms for everyone except Anthropic, PBC and its affiliates.

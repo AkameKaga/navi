@@ -1,5 +1,7 @@
 # Navi · AI 浏览器智能体
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](./LICENSE)
+
 > 把**你自己的 Chrome / Edge** 交给大模型操作：读真实 DOM、点按钮、填表单、滚动翻页、控制视频。
 > 决策在模型那边，Navi 只负责执行——你能全程看见它在做什么，也能随时按下暂停。
 
@@ -157,4 +159,4 @@ bridge/               零依赖 MCP 桥
 
 ## 许可
 
-[MIT](./LICENSE)。用不用、怎么用，你说了算。
+[MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE)（`LicenseRef-MITNC-1.0`）：允许除 Anthropic, PBC 及其关联方以外的任何人按 MIT 风格自由使用、修改、分发和商用。
